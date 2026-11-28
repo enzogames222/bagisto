@@ -1,9 +1,12 @@
 {
-  "functions": {
-    "api/index.php": { "runtime": "vercel-php@0.7.2" }
-  },
+  "version": 2,
+  "public": true,
+  "builds": [
+    { "src": "public/index.php", "use": "vercel-php@0.7.2" },
+    { "src": "public/(css|js|images|fonts|assets|build)/(.*)", "use": "@vercel/static" }
+  ],
   "routes": [
     { "src": "/(css|js|images|fonts|assets|build)/(.*)", "dest": "/public/$1/$2" },
-    { "src": "/(.*)", "dest": "/public/index.php" }
+    { "src": "/(.*)", "dest": "public/index.php" }
   ]
 }
